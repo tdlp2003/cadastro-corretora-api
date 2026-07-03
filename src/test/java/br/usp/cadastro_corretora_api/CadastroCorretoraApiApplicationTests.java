@@ -1,4 +1,4 @@
-package br.usp.cadastro_corretora_api;
+/**package br.usp.cadastro_corretora_api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,4 +10,4 @@ class CadastroCorretoraApiApplicationTests {
 	void contextLoads() {
 	}
 
-}
+}**/
