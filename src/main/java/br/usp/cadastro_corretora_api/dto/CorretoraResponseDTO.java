@@ -15,6 +15,7 @@ public class CorretoraResponseDTO {
 
     private Long codigo;
     private String razaoSocial;
+    private String nome;
     private String cnpj;
     private Boolean aptaNegociacao;
     private LocalDateTime dataHoraCriacao;
@@ -26,6 +27,7 @@ public class CorretoraResponseDTO {
     // mas a API devolve o DTO.
     public CorretoraResponseDTO(Corretora corretora) {
         this.codigo = corretora.getCodigo();
+        this.nome = corretora.getNome();
         this.razaoSocial = corretora.getRazaoSocial();
         this.cnpj = corretora.getCnpj();
         this.aptaNegociacao = corretora.getAptaNegociacao();

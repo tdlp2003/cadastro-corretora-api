@@ -15,6 +15,8 @@ import jakarta.validation.constraints.Pattern;
 public class CorretoraRequestDTO {
 
     // Valida que a razão social não pode ser nula, vazia ou conter apenas espaços.
+    private String nome;
+
     @NotBlank(message = "A razão social é obrigatória.")
     private String razaoSocial;
 
@@ -45,6 +47,14 @@ public class CorretoraRequestDTO {
 
     public String getCnpj() {
         return cnpj;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public void setCnpj(String cnpj) {

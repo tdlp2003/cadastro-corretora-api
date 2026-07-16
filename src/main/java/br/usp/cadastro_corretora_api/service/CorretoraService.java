@@ -40,7 +40,10 @@ public class CorretoraService {
         Corretora corretora = new Corretora();
 
         // Copia os dados recebidos no DTO para a entidade.
+        String nome = dto.getNome() != null ? dto.getNome() : dto.getRazaoSocial();
+        corretora.setNome(nome);
         corretora.setRazaoSocial(dto.getRazaoSocial());
+
         corretora.setCnpj(dto.getCnpj());
         corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
@@ -99,6 +102,7 @@ public class CorretoraService {
 
         // Atualiza os campos da entidade com os dados recebidos.
         corretora.setRazaoSocial(dto.getRazaoSocial());
+        corretora.setNome(dto.getRazaoSocial());
         corretora.setCnpj(dto.getCnpj());
         corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
