@@ -1,21 +1,13 @@
 services:
-  cadastro-corretora-api:
-    image: cadastro-corretora-api:${APP_VERSION}
-    container_name: cadastro-corretora-api
+  app:
+    image: ${APP_NAME}:${APP_VERSION}
+    container_name: ${APP_NAME}
     expose:
-      - "8080"
+      - "${APP_PORT}"
     env_file:
       - .env
     networks:
       - app-network
-    environment:
-      DB_URL: ${DB_URL}
-      DB_USERNAME: ${DB_USERNAME}
-      DB_PASSWORD: ${DB_PASSWORD}
-      AWS_REGION: ${AWS_REGION}
-      SQS_ATIVO_ALTERADO_URL: ${SQS_ATIVO_ALTERADO_URL}
-      SQS_OPERACAO_REGISTRADA_URL: ${SQS_OPERACAO_REGISTRADA_URL}
-      TZ: America/Sao_Paulo
     restart: always
 
 networks:
