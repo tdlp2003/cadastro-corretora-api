@@ -21,7 +21,7 @@ public class TratadorDeErros {
     // Exemplo:
     // - razão social vazia
     // - CNPJ com menos de 14 números
-    // - aptoNegociacao não enviado
+    // - aptaNegociacao não enviado
     //
     // Esses erros vêm das anotações @NotBlank, @Pattern e @NotNull.
     @ExceptionHandler(MethodArgumentNotValidException.class)

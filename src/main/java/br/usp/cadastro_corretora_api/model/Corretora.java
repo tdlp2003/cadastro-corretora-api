@@ -2,6 +2,7 @@ package br.usp.cadastro_corretora_api.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 // Indica que essa classe representa uma tabela no banco de dados.
 @Entity
@@ -9,6 +10,8 @@ import java.time.LocalDateTime;
 // Define o nome da tabela que será criada/usada no PostgreSQL.
 @Table(name = "corretoras")
 public class Corretora {
+    // Defininido o fuso horário de São Paulo para uso em data/hora.
+    private static final ZoneId ZONA_SAO_PAULO = ZoneId.of("America/Sao_Paulo");
 
     // Chave primária da tabela.
     @Id
@@ -28,15 +31,15 @@ public class Corretora {
     private String cnpj;
 
     // Indica se a corretora está apta a negociar.
-    @Column(name = "apto_negociacao", nullable = false)
-    private Boolean aptoNegociacao;
+    @Column(name = "apta_negociacao", nullable = false)
+    private Boolean aptaNegociacao;
 
     // Data/hora de criação do registro.
     @Column(name = "data_hora_criacao", nullable = false)
     private LocalDateTime dataHoraCriacao;
 
     // Data/hora da última atualização.
-    @Column(name = "data_hora_atualizacao")
+    @Column(name = "data_hora_atualizacao", nullable = false)
     private LocalDateTime dataHoraAtualizacao;
 
     // Construtor vazio obrigatório para o JPA funcionar.
@@ -46,14 +49,15 @@ public class Corretora {
     // Executa automaticamente antes de inserir um novo registro.
     @PrePersist
     public void antesDeCriar() {
-        this.dataHoraCriacao = LocalDateTime.now();
-        this.dataHoraAtualizacao = LocalDateTime.now();
+        LocalDateTime agora = LocalDateTime.now(ZONA_SAO_PAULO);
+        this.dataHoraCriacao = agora;
+        this.dataHoraAtualizacao = agora;
     }
 
     // Executa automaticamente antes de atualizar um registro existente.
     @PreUpdate
     public void antesDeAtualizar() {
-        this.dataHoraAtualizacao = LocalDateTime.now();
+        this.dataHoraAtualizacao = LocalDateTime.now(ZONA_SAO_PAULO);
     }
 
     public Long getCodigo() {
@@ -80,12 +84,12 @@ public class Corretora {
         this.cnpj = cnpj;
     }
 
-    public Boolean getAptoNegociacao() {
-        return aptoNegociacao;
+    public Boolean getAptaNegociacao() {
+        return aptaNegociacao;
     }
 
-    public void setAptoNegociacao(Boolean aptoNegociacao) {
-        this.aptoNegociacao = aptoNegociacao;
+    public void setAptaNegociacao(Boolean aptaNegociacao) {
+        this.aptaNegociacao = aptaNegociacao;
     }
 
     public LocalDateTime getDataHoraCriacao() {

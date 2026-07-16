@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Pattern;
 // {
 //   "razaoSocial": "XP Investimentos",
 //   "cnpj": "12345678000190",
-//   "aptoNegociacao": true
+//   "aptaNegociacao": true
 // }
 public class CorretoraRequestDTO {
 
@@ -32,8 +32,8 @@ public class CorretoraRequestDTO {
     private String cnpj;
 
     // Valida que o campo precisa ser enviado como true ou false.
-    @NotNull(message = "O campo aptoNegociacao é obrigatório.")
-    private Boolean aptoNegociacao;
+    @NotNull(message = "O campo aptaNegociacao é obrigatório.")
+    private Boolean aptaNegociacao;
 
     public String getRazaoSocial() {
         return razaoSocial;
@@ -59,11 +59,11 @@ public class CorretoraRequestDTO {
         }
     }
 
-    public Boolean getAptoNegociacao() {
-        return aptoNegociacao;
+    public Boolean getAptaNegociacao() {
+        return aptaNegociacao;
     }
 
-    public void setAptoNegociacao(Boolean aptoNegociacao) {
-        this.aptoNegociacao = aptoNegociacao;
+    public void setAptaNegociacao(Boolean aptaNegociacao) {
+        this.aptaNegociacao = aptaNegociacao;
     }
 }

@@ -1,17 +1,21 @@
 services:
-  app:
-    image: ${APP_NAME}:${APP_VERSION}
-    container_name: ${APP_NAME}
+  cadastro-corretora-api:
+    image: cadastro-corretora-api:${APP_VERSION}
+    container_name: cadastro-corretora-api
     expose:
-      - "${APP_PORT}"
+      - "8080"
     env_file:
       - .env
     networks:
       - app-network
     environment:
-      AWS_REGION: us-east-1
-      SQS_ATIVO_ALTERADO_URL: https://sqs.us-east-1.amazonaws.com/266087050047/ativo-alterado.fifo
-      SQS_OPERACAO_REGISTRADA_URL: https://sqs.us-east-1.amazonaws.com/266087050047/operacao-registrada.fifo
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      AWS_REGION: ${AWS_REGION}
+      SQS_ATIVO_ALTERADO_URL: ${SQS_ATIVO_ALTERADO_URL}
+      SQS_OPERACAO_REGISTRADA_URL: ${SQS_OPERACAO_REGISTRADA_URL}
+      TZ: America/Sao_Paulo
     restart: always
 
 networks:

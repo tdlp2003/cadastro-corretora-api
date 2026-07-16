@@ -42,7 +42,7 @@ public class CorretoraService {
         // Copia os dados recebidos no DTO para a entidade.
         corretora.setRazaoSocial(dto.getRazaoSocial());
         corretora.setCnpj(dto.getCnpj());
-        corretora.setAptoNegociacao(dto.getAptoNegociacao());
+        corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
         // Salva a corretora no banco.
         //
@@ -100,7 +100,7 @@ public class CorretoraService {
         // Atualiza os campos da entidade com os dados recebidos.
         corretora.setRazaoSocial(dto.getRazaoSocial());
         corretora.setCnpj(dto.getCnpj());
-        corretora.setAptoNegociacao(dto.getAptoNegociacao());
+        corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
         // Salva a entidade atualizada.
         //

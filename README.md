@@ -35,7 +35,7 @@ A entidade `Corretora` representa uma instituição financeira responsável por 
 | `codigo`              | Identificador único da corretora                       |
 | `razaoSocial`         | Nome/Razão social da corretora                         |
 | `cnpj`                | Cadastro Nacional da Pessoa Jurídica                   |
-| `aptoNegociacao`      | Indica se a corretora está apta a operar na plataforma |
+| `aptaNegociacao`      | Indica se a corretora está apta a operar na plataforma |
 | `dataHoraCriacao`     | Data e hora em que o registro foi criado                |
 | `dataHoraAtualizacao` | Data e hora da última atualização do registro        |
 
@@ -159,7 +159,7 @@ Exemplo de JSON recebido pela API:
 {
   "razaoSocial": "XP Investimentos",
   "cnpj": "12345678000190",
-  "aptoNegociacao": true
+  "aptaNegociacao": true
 }
 ```
 
@@ -168,7 +168,7 @@ Esse DTO também contém validações básicas:
 * `razaoSocial` é obrigatória;
 * `cnpj` é obrigatório;
 * `cnpj` deve conter exatamente 14 números;
-* `aptoNegociacao` é obrigatório.
+* `aptaNegociacao` é obrigatório.
 
 Caso o CNPJ seja enviado com pontos, barra ou traço, o setter remove os caracteres não numéricos.
 
@@ -195,7 +195,7 @@ Exemplo de resposta:
   "codigo": 1,
   "razaoSocial": "XP Investimentos",
   "cnpj": "12345678000190",
-  "aptoNegociacao": true,
+  "aptaNegociacao": true,
   "dataHoraCriacao": "2026-07-02T22:28:14.8304814",
   "dataHoraAtualizacao": "2026-07-02T22:28:14.8314846"
 }
@@ -298,7 +298,7 @@ Exemplo de requisição:
 ```bash
 curl -X POST http://localhost:8080/v1/corretoras \
   -H "Content-Type: application/json" \
-  -d '{"razaoSocial":"XP Investimentos","cnpj":"12345678000190","aptoNegociacao":true}'
+  -d '{"razaoSocial":"XP Investimentos","cnpj":"12345678000190","aptaNegociacao":true}'
 ```
 
 Exemplo de resposta:
@@ -308,7 +308,7 @@ Exemplo de resposta:
   "codigo": 1,
   "razaoSocial": "XP Investimentos",
   "cnpj": "12345678000190",
-  "aptoNegociacao": true,
+  "aptaNegociacao": true,
   "dataHoraCriacao": "2026-07-02T22:28:14.8304814",
   "dataHoraAtualizacao": "2026-07-02T22:28:14.8314846"
 }
@@ -336,7 +336,7 @@ Exemplo de resposta:
     "codigo": 1,
     "razaoSocial": "XP Investimentos",
     "cnpj": "12345678000190",
-    "aptoNegociacao": true,
+    "aptaNegociacao": true,
     "dataHoraCriacao": "2026-07-02T22:28:14.8304814",
     "dataHoraAtualizacao": "2026-07-02T22:28:14.8314846"
   }
@@ -376,7 +376,7 @@ Exemplo:
 ```bash
 curl -X PUT http://localhost:8080/v1/corretoras/1 \
   -H "Content-Type: application/json" \
-  -d '{"razaoSocial":"XP Investimentos Atualizada","cnpj":"12345678000190","aptoNegociacao":false}'
+  -d '{"razaoSocial":"XP Investimentos Atualizada","cnpj":"12345678000190","aptaNegociacao":false}'
 ```
 
 ---
@@ -415,7 +415,7 @@ Exemplo inválido:
 {
   "razaoSocial": "",
   "cnpj": "12345678000190",
-  "aptoNegociacao": true
+  "aptaNegociacao": true
 }
 ```
 
@@ -431,7 +431,7 @@ Exemplo inválido:
 {
   "razaoSocial": "Corretora Teste",
   "cnpj": "123",
-  "aptoNegociacao": true
+  "aptaNegociacao": true
 }
 ```
 
@@ -445,9 +445,9 @@ Resposta esperada:
 
 ---
 
-### Campo `aptoNegociacao` obrigatório
+### Campo `aptaNegociacao` obrigatório
 
-O campo `aptoNegociacao` deve ser enviado como `true` ou `false`.
+O campo `aptaNegociacao` deve ser enviado como `true` ou `false`.
 
 Exemplo válido:
 
@@ -455,7 +455,7 @@ Exemplo válido:
 {
   "razaoSocial": "XP Investimentos",
   "cnpj": "12345678000190",
-  "aptoNegociacao": true
+  "aptaNegociacao": true
 }
 ```
 

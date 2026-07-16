@@ -45,7 +45,7 @@ public class CorretoraController {
     // {
     //   "razaoSocial": "XP Investimentos",
     //   "cnpj": "12345678000190",
-    //   "aptoNegociacao": true
+    //   "aptaNegociacao": true
     // }
     @PostMapping
     public ResponseEntity<CorretoraResponseDTO> cadastrar(@RequestBody @Valid CorretoraRequestDTO dto) {

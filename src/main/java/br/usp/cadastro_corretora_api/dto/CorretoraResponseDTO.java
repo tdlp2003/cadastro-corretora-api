@@ -16,7 +16,7 @@ public class CorretoraResponseDTO {
     private Long codigo;
     private String razaoSocial;
     private String cnpj;
-    private Boolean aptoNegociacao;
+    private Boolean aptaNegociacao;
     private LocalDateTime dataHoraCriacao;
     private LocalDateTime dataHoraAtualizacao;
 
@@ -28,7 +28,7 @@ public class CorretoraResponseDTO {
         this.codigo = corretora.getCodigo();
         this.razaoSocial = corretora.getRazaoSocial();
         this.cnpj = corretora.getCnpj();
-        this.aptoNegociacao = corretora.getAptoNegociacao();
+        this.aptaNegociacao = corretora.getAptaNegociacao();
         this.dataHoraCriacao = corretora.getDataHoraCriacao();
         this.dataHoraAtualizacao = corretora.getDataHoraAtualizacao();
     }
@@ -45,8 +45,8 @@ public class CorretoraResponseDTO {
         return cnpj;
     }
 
-    public Boolean getAptoNegociacao() {
-        return aptoNegociacao;
+    public Boolean getAptaNegociacao() {
+        return aptaNegociacao;
     }
 
     public LocalDateTime getDataHoraCriacao() {
