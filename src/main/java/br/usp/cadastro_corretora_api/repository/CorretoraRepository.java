@@ -12,7 +12,7 @@ import java.util.Optional;
 // - save()       -> salvar ou atualizar
 // - findAll()    -> listar tudo
 // - findById()   -> buscar por código
-// - delete()     -> excluir
+// - delete()     -> inativar
 // - existsById() -> verificar se existe
 //
 // Corretora é a entidade que será persistida.

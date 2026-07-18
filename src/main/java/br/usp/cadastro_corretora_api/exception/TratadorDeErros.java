@@ -52,7 +52,7 @@ public class TratadorDeErros {
     // Este método trata quando algum recurso não é encontrado.
     //
     // Exemplo:
-    // buscar, atualizar ou excluir uma corretora que não existe.
+    // buscar, atualizar ou inativar uma corretora que não existe.
     @ExceptionHandler(RecursoNaoEncontradoException.class)
     public ResponseEntity<Map<String, String>> tratarRecursoNaoEncontrado(RecursoNaoEncontradoException exception) {
 

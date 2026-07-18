@@ -40,10 +40,8 @@ public class CorretoraService {
         Corretora corretora = new Corretora();
 
         // Copia os dados recebidos no DTO para a entidade.
-        String nome = dto.getNome() != null ? dto.getNome() : dto.getRazaoSocial();
-        corretora.setNome(nome);
+        corretora.setNome(dto.getNome());
         corretora.setRazaoSocial(dto.getRazaoSocial());
-
         corretora.setCnpj(dto.getCnpj());
         corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
@@ -101,8 +99,8 @@ public class CorretoraService {
         });
 
         // Atualiza os campos da entidade com os dados recebidos.
+        corretora.setNome(dto.getNome());
         corretora.setRazaoSocial(dto.getRazaoSocial());
-        corretora.setNome(dto.getRazaoSocial());
         corretora.setCnpj(dto.getCnpj());
         corretora.setAptaNegociacao(dto.getAptaNegociacao());
 
@@ -116,15 +114,16 @@ public class CorretoraService {
         return new CorretoraResponseDTO(corretoraAtualizada);
     }
 
-    // Método responsável por excluir uma corretora.
-    public void excluir(Long codigo) {
+    // Método responsável por inativar uma corretora.
+    public void inativar(Long codigo) {
 
         // Busca a corretora primeiro.
         // Isso garante que, se ela não existir, retornamos erro 404.
         Corretora corretora = buscarEntidadePorCodigo(codigo);
 
-        // Exclui a corretora do banco.
-        corretoraRepository.delete(corretora);
+        // Inativa a corretora do banco
+        corretora.setAptaNegociacao(false);
+        corretoraRepository.save(corretora);
     }
 
     // Método auxiliar privado.

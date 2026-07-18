@@ -107,15 +107,15 @@ public class CorretoraController {
         return ResponseEntity.ok(resposta);
     }
 
-    // Endpoint para excluir uma corretora pelo código.
+    // Endpoint para inativar uma corretora pelo código.
     //
     // Método HTTP: DELETE
     // URL: /v1/corretoras/{codigo}
     @DeleteMapping("/{codigo}")
-    public ResponseEntity<Void> excluir(@PathVariable Long codigo) {
+    public ResponseEntity<Void> inativar(@PathVariable Long codigo) {
 
-        // Chama o service para excluir.
-        corretoraService.excluir(codigo);
+        // Chama o service para inativar.
+        corretoraService.inativar(codigo);
 
         // Retorna HTTP 204 No Content.
         //

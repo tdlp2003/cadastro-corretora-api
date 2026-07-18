@@ -156,6 +156,5 @@ public class Corretora {
 
     public void setRazaoSocial(String razaoSocial) {
         this.razaoSocial = razaoSocial;
-        this.nome = razaoSocial;
     }
 }

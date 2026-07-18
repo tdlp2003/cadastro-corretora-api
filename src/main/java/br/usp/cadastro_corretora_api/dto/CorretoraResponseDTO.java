@@ -39,6 +39,10 @@ public class CorretoraResponseDTO {
         return codigo;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
     public String getRazaoSocial() {
         return razaoSocial;
     }
