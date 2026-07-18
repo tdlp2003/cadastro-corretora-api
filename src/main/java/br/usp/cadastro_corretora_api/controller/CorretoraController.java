@@ -22,8 +22,8 @@ import java.util.List;
 // usamos /v1 para indicar a versão 1 da API.
 //
 // Todos os endpoints abaixo começam com:
-// /v1/corretoras
-@RequestMapping("/v1/corretoras")
+// /v1/cadastros/corretora
+@RequestMapping("/v1/cadastros/corretora")
 public class CorretoraController {
 
     // Service que contém as regras de negócio do CRUD.
@@ -39,7 +39,7 @@ public class CorretoraController {
     // Endpoint para cadastrar uma nova corretora.
     //
     // Método HTTP: POST
-    // URL: /v1/corretoras
+    // URL: /v1/cadastros/corretora
     //
     // Exemplo de JSON esperado:
     // {
@@ -61,7 +61,7 @@ public class CorretoraController {
     // Endpoint para listar todas as corretoras cadastradas.
     //
     // Método HTTP: GET
-    // URL: /v1/corretoras
+    // URL: /v1/cadastros/corretora
     @GetMapping
     public ResponseEntity<List<CorretoraResponseDTO>> listar() {
 
@@ -74,17 +74,17 @@ public class CorretoraController {
     // Endpoint para buscar uma corretora específica pelo código.
     //
     // Método HTTP: GET
-    // URL: /v1/corretoras/{codigo}
+    // URL: /v1/cadastros/corretora/{codigo}
     //
     // Exemplo:
-    // /v1/corretoras/1
+    // /v1/cadastros/corretora/1
     @GetMapping("/{codigo}")
     public ResponseEntity<CorretoraResponseDTO> buscarPorCodigo(@PathVariable Long codigo) {
 
         // @PathVariable pega o valor que veio na URL.
         //
         // Exemplo:
-        // URL /v1/corretoras/1
+        // URL /v1/cadastros/corretora/1
         // codigo = 1
         CorretoraResponseDTO resposta = corretoraService.buscarPorCodigo(codigo);
 
@@ -94,7 +94,7 @@ public class CorretoraController {
     // Endpoint para atualizar uma corretora existente.
     //
     // Método HTTP: PUT
-    // URL: /v1/corretoras/{codigo}
+    // URL: /v1/cadastros/corretora/{codigo}
     @PutMapping("/{codigo}")
     public ResponseEntity<CorretoraResponseDTO> atualizar(
             @PathVariable Long codigo,
@@ -110,7 +110,7 @@ public class CorretoraController {
     // Endpoint para inativar uma corretora pelo código.
     //
     // Método HTTP: DELETE
-    // URL: /v1/corretoras/{codigo}
+    // URL: /v1/cadastros/corretora/{codigo}
     @DeleteMapping("/{codigo}")
     public ResponseEntity<Void> inativar(@PathVariable Long codigo) {
 
